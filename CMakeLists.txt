@@ -3,7 +3,7 @@ cmake_minimum_required( VERSION 3.10 FATAL_ERROR )
 #check dependencies
 if(NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/third_party/LivePP)
     message( "-- Downloading live++")
-    set(LIVEPP_ARCHIVE "LPP_2_8_1.zip")
+    set(LIVEPP_ARCHIVE "LPP_2_9_2.zip")
     file(DOWNLOAD "https://liveplusplus.tech/downloads/${LIVEPP_ARCHIVE}" "${CMAKE_CURRENT_SOURCE_DIR}/third_party/${LIVEPP_ARCHIVE}")
     if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/third_party/${LIVEPP_ARCHIVE})
         file(ARCHIVE_EXTRACT INPUT "${CMAKE_CURRENT_SOURCE_DIR}/third_party/${LIVEPP_ARCHIVE}" DESTINATION "${CMAKE_CURRENT_SOURCE_DIR}/third_party/")
