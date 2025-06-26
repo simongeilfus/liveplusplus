@@ -88,6 +88,14 @@ void lxx::initSynchronizedAgent( const std::filesystem::path &projectPreferences
 	inst.mSynchronizedAgent->EnableModule( lpp::LppGetCurrentModulePath(), lpp::LPP_MODULES_OPTION_ALL_IMPORT_MODULES, nullptr, nullptr );
 }
 
+lpp::LppDefaultAgent& lxx::defaultAgent()
+{
+	if( !instance().mDefaultAgent ) {
+		throw std::exception( "Initialize Live++ before calling lxx::agent" );
+	}
+	return *instance().mDefaultAgent;
+}
+
 lpp::LppSynchronizedAgent& lxx::synchronizedAgent()
 {
 	if( ! instance().mSynchronizedAgent ) {
